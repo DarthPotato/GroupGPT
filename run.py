@@ -11,7 +11,7 @@ GroupGPT.pyw does all of this in a window.
 
 Your chats never leave this PC. The only things downloaded are the free base model and the tools.
 """
-import ctypes, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, time, urllib.request, zipfile
+import ctypes, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work")
@@ -61,6 +61,19 @@ def get_ollama(progress=lambda share: None, install=True):
         if install and subprocess.run([path, "/SILENT"]).returncode: raise OSError("the installer was closed before it finished")
     finally:
         if os.path.exists(path): os.remove(path)
+
+
+def start_ollama(url="http://127.0.0.1:11434"):
+    """Start Ollama quietly if it isn't running."""
+    def up():
+        try: urllib.request.urlopen(url + "/api/version", timeout=2).close(); return True
+        except urllib.error.HTTPError: return True
+        except OSError: return False
+    if up() or not ollama() or not url.endswith(":11434"): return
+    subprocess.Popen([ollama(), "serve"], creationflags=HIDE, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(30):
+        if up(): return
+        time.sleep(0.5)
 
 
 def there(*path): return os.path.exists(os.path.join(*path))
@@ -186,9 +199,7 @@ def train():
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(done):
         step("Building the finished model file"); sh(PY, "export.py", "--base", FULL, "--lora", os.path.join(RUN, "best"), "--work", EXPORT, "--name", MODEL)
     step("Adding it to Ollama")
-    try: urllib.request.urlopen("http://127.0.0.1:11434/api/version", timeout=3)
-    except OSError:
-        subprocess.Popen([ollama(), "serve"], creationflags=HIDE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(5)
+    start_ollama()
     os.environ["OLLAMA_HOST"] = "127.0.0.1:11434"        # always this PC, even if Ollama is set up to use another one
     sh(ollama(), "create", MODEL, "-f", os.path.join(EXPORT, "Modelfile"))
     with open(CONFIG, encoding="utf-8") as f: now = json.load(f)

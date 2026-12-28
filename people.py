@@ -12,7 +12,7 @@ def read_chat(path):
     """-> (app, chat name, id, kind, messages) or a ValueError that says what is wrong with the file."""
     try:
         with open(path, encoding="utf-8") as f: d = json.load(f)
-    except ValueError: raise ValueError("it isn't a JSON file")
+    except ValueError: raise ValueError("it isn't a JSON file. Export the chat again and pick JSON as the format")
     if isinstance(d, dict) and "chats" in d: raise ValueError("it's an export of a whole Telegram account. Export one chat at a time")
     if not isinstance(d, dict) or not isinstance(d.get("messages"), list): raise ValueError("it isn't a chat export")
     if "channel" in d:
@@ -29,7 +29,9 @@ def add(paths, exports):
     added, problems = [], []
     for p in paths:
         found = files(p) if os.path.isdir(p) else [p]
-        if not found: problems.append(f"{os.path.basename(p)}: no JSON files in that folder")
+        if not found:
+            html = glob.glob(os.path.join(p, "**", "*.html"), recursive=True)
+            problems.append(f"{os.path.basename(p)}: " + ("that's an HTML export. Export the chat again and pick JSON as the format" if html else "no JSON files in that folder"))
         for f in found:
             try: app, name, i, _, ms = read_chat(f)
             except (ValueError, OSError) as e:

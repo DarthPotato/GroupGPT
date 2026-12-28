@@ -1,32 +1,16 @@
 """The chat window. Same brain as chat.py, just nicer to look at. Opened by GroupGPT.pyw."""
-import argparse, ctypes, glob, json, os, queue, re, shutil, subprocess, sys, threading, time, tkinter as tk, urllib.error, urllib.request
-from tkinter import filedialog, font as tkfont, messagebox, ttk
+import argparse, glob, json, os, queue, re, shutil, sys, threading, time, tkinter as tk, urllib.error
+from tkinter import filedialog, messagebox
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chat
 from chat import Chat, NAME
+import run, ui
+from ui import BG, DIM, FIELD, MINE, PANEL, TEXT, Bubble, recycle
 from config import QUOTED, EVERYONE, IMITATE, ME, MODEL, OTHERS, TITLE, YEARS, slug
 
 SETTINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
-BG, PANEL, FIELD, TEXT, DIM = "#0f1318", "#171c23", "#222a34", "#e8edf2", "#8492a3"
-MINE = "#2b6cb0"
 WHO = {n: ("#5aa9f0", "#35b5c9", "#e0a83a", "#c77dd8", "#6fc276", "#e07a6a")[i % 6] for i, n in enumerate(dict.fromkeys([ME] + EVERYONE))}
 TAG = re.compile(r"\[(?:photo|gif[^\]]*|video|video message|voice message|audio|file|link|forwarded post|sticker[^\]]*)\]")
-
-
-class Bubble(tk.Canvas):
-    """One message with rounded corners. parts = [(text, font, colour), ...]"""
-    def __init__(self, parent, parts, fill, k, wrap):
-        super().__init__(parent, bg=BG, highlightthickness=0, bd=0)
-        self.parts, self.fill, self.k = parts, fill, k; self.draw(wrap)
-
-    def draw(self, wrap):
-        self.delete("all"); px, y, w = 13 * self.k, 7 * self.k, 0
-        for text, font, col in self.parts:
-            x0, _, x1, y1 = self.bbox(self.create_text(px, y, text=text, font=font, fill=col, width=wrap, anchor="nw"))
-            y, w = y1 + 1, max(w, x1)
-        w, h, r = int(w + px), int(y + 6 * self.k), 15 * self.k
-        self.tag_lower(self.create_polygon(r, 0, w-r, 0, w, 0, w, r, w, h-r, w, h, w-r, h, r, h, 0, h, 0, h-r, 0, r, 0, 0, r, 0, smooth=True, fill=self.fill))
-        self.configure(width=w, height=h)
 
 
 class Engine(Chat):
@@ -38,30 +22,19 @@ class Engine(Chat):
     def note(self, text): self.out.put(("note", text.strip("()")))
 
 
-class Window(tk.Tk):
-    def __init__(self, a, setup=None):
-        super().__init__(); self.setup = setup
-        self.title(TITLE); self.configure(bg=BG)
-        k = self.winfo_fpixels("1i") / 96              # follow the Windows display scaling
-        self.k = k; self.geometry(f"{int(520*k)}x{int(760*k)}"); self.minsize(int(470*k), int(420*k))
-        try: self.iconbitmap(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chat.ico"))
-        except tk.TclError: pass
-        self.f = tkfont.Font(family="Segoe UI", size=11); self.fs = tkfont.Font(family="Segoe UI", size=9)
-        self.fb = tkfont.Font(family="Segoe UI Semibold", size=10); self.fi = tkfont.Font(family="Segoe UI", size=10, slant="italic")
-        self.q, self.busy, self.last, self.width, self.listing = queue.Queue(), False, None, 0, False
+class Window(ui.Base):
+    def __init__(self, a, go=None):
+        super().__init__(TITLE, 520, 760, go=go)
+        self.busy, self.listing = False, False
         self.c = Engine(a, self.q)
         self.build(); self.protocol("WM_DELETE_WINDOW", lambda: (self.remember(), self.destroy())); self.pick(self.c.who or "Anyone"); self.after(40, self.poll)
         self.note("This is AI. It makes things up, so nothing here is a real quote.")
 
     # ---------------------------------------------------------------- layout
-    def button(self, parent, text, cmd, **kw):
-        o = dict(text=text, command=cmd, font=self.fb, bg=FIELD, fg=TEXT, activebackground="#2e3946", activeforeground=TEXT,
-                 disabledforeground="#566270", bd=0, relief="flat", padx=int(12*self.k), pady=int(5*self.k), cursor="hand2")
-        return tk.Button(parent, **{**o, **kw})
-
     def build(self):
         p = int(10 * self.k)
         top = tk.Frame(self, bg=PANEL, padx=p, pady=p); top.pack(fill="x")
+        if self.switch: self.button(top, "Home", lambda: (self.remember(), self.open_window("home")), bg=PANEL, fg=DIM).pack(side="left", padx=(0, 4))
         solo = len(OTHERS) == 1                              # a one-on-one chat needs no "who answers"
         tk.Label(top, text=OTHERS[0] if solo else "Who answers", font=self.fb if solo else self.fs, bg=PANEL, fg=TEXT if solo else DIM).pack(side="left", padx=(0, p))
         self.tabs = {}
@@ -87,7 +60,7 @@ class Window(tk.Tk):
             w(self.opts).grid(row=r, column=1, sticky="ew", pady=3)
         row = tk.Frame(self.opts, bg=PANEL); row.grid(row=5, column=1, sticky="w", pady=(4, p))
         self.button(row, "Try last answer again", self.redo).pack(side="left", padx=(0, 6)); self.button(row, "New chat", self.reset).pack(side="left")
-        if self.setup: self.button(row, "Chats and training...", lambda: (self.remember(), self.destroy(), self.setup())).pack(side="left", padx=6)
+        if self.switch: self.button(row, "Add chats or train again", lambda: (self.remember(), self.open_window("setup"))).pack(side="left", padx=6)
 
         bottom = tk.Frame(self, bg=PANEL, padx=p, pady=p); bottom.pack(side="bottom", fill="x")
         self.auto = self.button(bottom, "Let them talk", self.toggle_auto); self.auto.pack(side="right", padx=(6, 0))
@@ -96,45 +69,12 @@ class Window(tk.Tk):
         self.box.bind("<Return>", lambda e: self.send()); self.box.focus_set()
         self.typing = tk.Label(self, text="", font=self.fs, bg=BG, fg=DIM, anchor="w", padx=int(16*self.k)); self.typing.pack(side="bottom", fill="x")
 
-        mid = tk.Frame(self, bg=BG); mid.pack(fill="both", expand=True); self.mid = mid
-        self.cv = tk.Canvas(mid, bg=BG, highlightthickness=0)
-        st = ttk.Style(self); st.theme_use("clam")
-        st.layout("Slim.Vertical.TScrollbar", [("Vertical.Scrollbar.trough", {"sticky": "ns", "children": [("Vertical.Scrollbar.thumb", {"expand": "1", "sticky": "nswe"})]})])
-        st.configure("Slim.Vertical.TScrollbar", troughcolor=BG, background="#2e3946", bordercolor=BG, lightcolor="#2e3946", darkcolor="#2e3946", relief="flat", width=int(8*self.k))
-        st.map("Slim.Vertical.TScrollbar", background=[("disabled", BG), ("active", "#435162")], lightcolor=[("disabled", BG)], darkcolor=[("disabled", BG)])
-        sb = ttk.Scrollbar(mid, command=self.cv.yview, style="Slim.Vertical.TScrollbar"); sb.pack(side="right", fill="y"); self.cv.pack(side="left", fill="both", expand=True)
-        self.feed = tk.Frame(self.cv, bg=BG); self.win = self.cv.create_window(0, 0, anchor="nw", window=self.feed)
-        self.cv.configure(yscrollcommand=sb.set)
-        self.feed.bind("<Configure>", lambda e: self.cv.configure(scrollregion=self.cv.bbox("all")))
-        self.cv.bind("<Configure>", self.resize)
-        self.bind_all("<MouseWheel>", lambda e: self.feed.winfo_height() > self.cv.winfo_height() and self.cv.yview_scroll(int(-e.delta / 60), "units"))
-
-    def entry(self, parent, var):
-        return tk.Entry(parent, textvariable=var, font=self.f, bg=FIELD, fg=TEXT, insertbackground=TEXT, bd=0, relief="flat",
-                        highlightthickness=1, highlightbackground=FIELD, highlightcolor=MINE)
-
-    def menu(self, parent, var, values, command=None):
-        m = tk.OptionMenu(parent, var, *values, command=command)
-        m.configure(font=self.fs, bg=FIELD, fg=TEXT, activebackground="#2e3946", activeforeground=TEXT, bd=0, highlightthickness=0, anchor="w")
-        m["menu"].configure(bg=FIELD, fg=TEXT, font=self.fs, bd=0); return m
+        self.make_feed()
 
     def toggle(self):
         if self.opts.winfo_ismapped(): self.opts.pack_forget()
         else: self.opts.pack(fill="x", before=self.mid)
 
-    def wrap(self):
-        return int(max(self.cv.winfo_width(), 300) * 0.68)
-
-    def resize(self, e):
-        self.cv.itemconfigure(self.win, width=e.width)
-        if e.width != self.width:                        # only a new width changes the line breaks
-            self.width = e.width
-            for row in self.feed.winfo_children():
-                for b in row.winfo_children():
-                    if isinstance(b, Bubble): b.draw(self.wrap())
-        self.after_idle(self.cv.yview_moveto, 1.0)
-
-    # ---------------------------------------------------------------- messages
     def bubble(self, line):
         m = NAME.match(line); who, text = m.group(1), line[m.end():].strip(); mine = who == self.c.me
         q = QUOTED.match(line); pad = int(12 * self.k); same = self.last == who; only = TAG.fullmatch(text); parts = []
@@ -144,14 +84,6 @@ class Window(tk.Tk):
         row = tk.Frame(self.feed, bg=BG); row.pack(fill="x", padx=pad, pady=(3 if same else 12, 0))
         Bubble(row, parts, MINE if mine else FIELD, self.k, self.wrap()).pack(side="right" if mine else "left")
         self.last = who; self.trim()
-
-    def note(self, text):
-        l = tk.Label(self.feed, text=text, font=self.fs, bg=BG, fg=DIM, wraplength=int(420 * self.k), justify="center"); l.pack(pady=10)
-        self.last = None; self.trim()
-
-    def trim(self):
-        for w in self.feed.winfo_children()[:-400]: w.destroy()
-        self.update_idletasks(); self.cv.yview_moveto(1.0)
 
     # ---------------------------------------------------------------- actions
     def pick(self, name):
@@ -218,10 +150,7 @@ class Window(tk.Tk):
     def folder(self):
         os.makedirs(chat.CHATS, exist_ok=True); os.startfile(chat.CHATS)
 
-    def remember(self):
-        try:
-            with open(SETTINGS, "w", encoding="utf-8") as f: json.dump(dict(temp=round(self.temp.get(), 2), year=self.year.get(), tries=self.tries.get()), f)
-        except OSError: pass
+    def remember(self): ui.remember(SETTINGS, temp=round(self.temp.get(), 2), year=self.year.get(), tries=self.tries.get())
 
     def settings(self):
         if self.listing: self.redraw()
@@ -236,17 +165,17 @@ class Window(tk.Tk):
         self.busy, self.c.stop = True, False
         self.typing.configure(text=label); self.send_b.configure(state="disabled"); self.auto.configure(text="Stop")
 
-        def run():
+        def reply():
             try:
-                start_ollama(self.c.a.url); job()
+                run.start_ollama(self.c.a.url); job()
             except urllib.error.HTTPError as e:
-                self.q.put(("note", "Ollama doesn't have the model any more. Options, Chats and training..., then Train again puts it back." if e.code == 404 else "Ollama said: " + e.read().decode(errors="replace")[:200]))
+                self.q.put(("note", "Ollama doesn't have the model any more. Options, Add chats or train again, then the Train button puts it back." if e.code == 404 else "Ollama said: " + e.read().decode(errors="replace")[:200]))
             except (urllib.error.URLError, TimeoutError, ConnectionError):
                 self.q.put(("note", "Can't reach Ollama. Open the Ollama app and try again."))
             except Exception as e:
                 self.q.put(("note", f"Something went wrong: {e}"))
             self.q.put(("done", ""))
-        threading.Thread(target=run, daemon=True).start()
+        threading.Thread(target=reply, daemon=True).start()
 
     def send(self):
         t = " ".join(self.msg.get().split())
@@ -292,31 +221,7 @@ class Window(tk.Tk):
         self.after(40, self.poll)
 
 
-def recycle(path):
-    """Move a file to the Recycle Bin."""
-    class Op(ctypes.Structure):
-        _fields_ = [("hwnd", ctypes.c_void_p), ("func", ctypes.c_uint), ("source", ctypes.c_wchar_p), ("to", ctypes.c_wchar_p), ("flags", ctypes.c_ushort),
-                    ("aborted", ctypes.c_int), ("names", ctypes.c_void_p), ("title", ctypes.c_wchar_p)]
-    op = Op(None, 3, os.path.abspath(path) + "\0", None, 0x40 | 0x10 | 0x4 | 0x400, 0, None, None)      # delete, allow undo, no extra questions
-    code = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op))
-    if code or op.aborted or os.path.exists(path): raise OSError(f"Windows refused (code {code})")
-
-
-def start_ollama(url):
-    """Start Ollama quietly if it isn't running."""
-    def up():
-        try: urllib.request.urlopen(url + "/api/version", timeout=2).close(); return True
-        except urllib.error.HTTPError: return True
-        except OSError: return False
-    exe = os.path.expandvars(r"%LOCALAPPDATA%\Programs\Ollama\ollama.exe")
-    if up() or not os.path.exists(exe) or not url.endswith(":11434"): return
-    subprocess.Popen([exe, "serve"], creationflags=0x08000000, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    for _ in range(30):
-        if up(): return
-        time.sleep(0.5)
-
-
-def main(setup=None):
+def main(go=None):
     p = argparse.ArgumentParser()
     p.add_argument("--model", default=MODEL); p.add_argument("--url", default="http://127.0.0.1:11434")
     a, _ = p.parse_known_args(); a.who, a.scene, a.year, a.temp, a.tries = slug(OTHERS[0]), "", YEARS[-1], 0.8, 6
@@ -326,7 +231,7 @@ def main(setup=None):
         if str(old["year"]) in YEARS: a.year = str(old["year"])
         a.tries = min(10, max(1, int(old.get("tries", 6))))
     except (OSError, ValueError, KeyError, TypeError): pass
-    Window(a, setup).mainloop()
+    Window(a, go).mainloop()
 
 
 if __name__ == "__main__":

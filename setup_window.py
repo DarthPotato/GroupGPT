@@ -1,13 +1,14 @@
 """The setup window: add chats, say who is who, train. It runs run.py in the background and shows how far it is."""
 import json, os, queue, re, subprocess, sys, threading, time, tkinter as tk
-from tkinter import filedialog, font as tkfont, messagebox, ttk
-import people, run
+from tkinter import filedialog, messagebox, ttk
+import people, run, ui
+from ui import BAD, BG, BLUE, DIM, FIELD, GOOD, PANEL, TEXT, WARN
 
-BG, PANEL, FIELD, TEXT, DIM = "#0f1318", "#171c23", "#222a34", "#e8edf2", "#8492a3"
-BLUE, GOOD, WARN, BAD = "#2b6cb0", "#6fc276", "#e0a83a", "#e07a6a"
 LOG = os.path.join(run.HERE, "setup-log.txt")
-HELP = """Telegram (the desktop app, not the phone):
-Open the chat, click the three dots, Export chat history. Set the format to JSON. You can leave photos and videos off.
+HELP = """It has to be JSON. HTML and text exports don't work.
+
+Telegram (the desktop app, not the phone):
+Open the chat, click the three dots, Export chat history. Change the format from HTML to JSON. You can leave photos and videos off.
 
 Discord:
 Use DiscordChatExporter and pick JSON. Using it with your own account's token is against Discord's rules and could get the account banned. A bot in a server you run is the allowed way.
@@ -24,27 +25,13 @@ STAGES = [("Checking this PC", "Checking this PC", 0), ("Building the training s
           ("Building the finished model", "Building your model", 5), ("Adding it to Ollama", "Adding it to Ollama", 6)]
 
 
-class Setup(tk.Tk):
-    def __init__(self, chat=None):
-        super().__init__()
-        self.chat, self.proc, self.q, self.rows, self.result = chat, None, queue.Queue(), [], ""
-        self.adding, self.turn, self.reviewed, self.facts = False, 0, None, {}
-        self.title("GroupGPT"); self.configure(bg=BG); k = self.k = self.winfo_fpixels("1i") / 96
-        self.geometry(f"{int(640*k)}x{int(780*k)}"); self.minsize(int(560*k), int(520*k))
-        try: self.iconbitmap(os.path.join(run.HERE, "chat.ico"))
-        except tk.TclError: pass
-        self.f, self.fs = tkfont.Font(family="Segoe UI", size=11), tkfont.Font(family="Segoe UI", size=9)
-        self.fb, self.fh = tkfont.Font(family="Segoe UI Semibold", size=10), tkfont.Font(family="Segoe UI Semibold", size=13)
+class Setup(ui.Base):
+    def __init__(self, go=None):
+        super().__init__("GroupGPT", 640, 780, (560, 520), go)
+        self.proc, self.rows, self.result, self.adding, self.turn, self.reviewed, self.facts = None, [], "", False, 0, None, {}
         self.build(); self.protocol("WM_DELETE_WINDOW", self.close); self.reload(); self.look(); self.after(80, self.poll)
 
     # ---------------------------------------------------------------- layout
-    def button(self, parent, text, cmd, **kw):
-        return tk.Button(parent, **{**dict(text=text, command=cmd, font=self.fb, bg=FIELD, fg=TEXT, activebackground="#2e3946", activeforeground=TEXT,
-                         disabledforeground="#566270", bd=0, relief="flat", padx=int(12*self.k), pady=int(5*self.k), cursor="hand2"), **kw})
-
-    def label(self, parent, text="", **kw):
-        return tk.Label(parent, **{**dict(text=text, font=self.fs, bg=parent["bg"], fg=DIM, anchor="w", justify="left"), **kw})
-
     def part(self, title, hint):
         p = int(16 * self.k); box = tk.Frame(self.page, bg=BG); box.pack(fill="x", padx=p, pady=(p, 0))
         self.label(box, title, font=self.fh, fg=TEXT).pack(fill="x"); self.label(box, hint, wraplength=int(580*self.k)).pack(fill="x", pady=(0, 6))
@@ -54,7 +41,7 @@ class Setup(tk.Tk):
         k, p = self.k, int(12 * self.k)
         bottom = tk.Frame(self, bg=PANEL, padx=p, pady=p); bottom.pack(side="bottom", fill="x")
         self.stage = self.label(bottom, "", fg=TEXT, font=self.fb); self.stage.pack(fill="x")
-        st = ttk.Style(self); st.theme_use("clam")
+        st = self.style
         st.configure("G.Horizontal.TProgressbar", troughcolor=FIELD, background=BLUE, bordercolor=FIELD, lightcolor=BLUE, darkcolor=BLUE, thickness=int(8*k))
         self.bar = ttk.Progressbar(bottom, style="G.Horizontal.TProgressbar", maximum=100)
         self.detail = self.label(bottom, "", wraplength=int(600*k)); self.detail.pack(fill="x", pady=(2, 6))
@@ -66,22 +53,21 @@ class Setup(tk.Tk):
         self.button(line, "Show log", self.show_log).pack(side="left", padx=6)
 
         mid = tk.Frame(self, bg=BG); mid.pack(fill="both", expand=True); cv = self.cv = tk.Canvas(mid, bg=BG, highlightthickness=0)
-        st.layout("Slim.Vertical.TScrollbar", [("Vertical.Scrollbar.trough", {"sticky": "ns", "children": [("Vertical.Scrollbar.thumb", {"expand": "1", "sticky": "nswe"})]})])
-        st.configure("Slim.Vertical.TScrollbar", troughcolor=BG, background="#2e3946", bordercolor=BG, lightcolor="#2e3946", darkcolor="#2e3946", relief="flat", width=int(8*k))
-        st.map("Slim.Vertical.TScrollbar", background=[("disabled", BG), ("active", "#435162")], lightcolor=[("disabled", BG)], darkcolor=[("disabled", BG)])
         sb = ttk.Scrollbar(mid, command=cv.yview, style="Slim.Vertical.TScrollbar"); sb.pack(side="right", fill="y"); cv.pack(side="left", fill="both", expand=True)
         self.page = tk.Frame(cv, bg=BG); w = cv.create_window(0, 0, anchor="nw", window=self.page); cv.configure(yscrollcommand=sb.set)
         self.page.bind("<Configure>", lambda e: cv.configure(scrollregion=cv.bbox("all"))); cv.bind("<Configure>", lambda e: cv.itemconfigure(w, width=e.width))
         self.bind_all("<MouseWheel>", lambda e: self.page.winfo_height() > cv.winfo_height() and cv.yview_scroll(int(-e.delta / 60), "units"))
 
-        box = self.part("1. Add your chats", "One-on-one or group, from Telegram or Discord. They stay on this PC.")
+        if self.switch: self.button(self.page, "\u2190 Home", self.home, bg=BG, fg=DIM).pack(anchor="w", padx=int(4*k), pady=(p, 0))
+        box = self.part("1. Add your chats", "Telegram or Discord chats, one-on-one or group, exported as JSON files. Add as many files and folders as you like. "
+                        "They all train one model together, so remove any chat you don't want in it. Nothing leaves this PC.")
         line = tk.Frame(box, bg=BG); line.pack(fill="x")
         self.adders = [self.button(line, "Add files...", self.add_files), self.button(line, "Add a folder...", self.add_folder)]
         for b in self.adders: b.pack(side="left", padx=(0, 6))
         self.button(line, "How do I export a chat?", lambda: messagebox.showinfo("Exporting a chat", HELP, parent=self), bg=BG, fg=DIM).pack(side="left")
         self.chats = tk.Frame(box, bg=BG); self.chats.pack(fill="x", pady=(6, 0))
 
-        box = self.part("2. Who is who", "Give the same person the same name on every line to merge their accounts. Untick anyone the model shouldn't "
+        box = self.part("2. Who is who", "The names come from your exports. Give the same person the same name on every line to merge their accounts. Untick anyone the model shouldn't "
                         "imitate: it still reads their messages, so the replies make sense.")
         self.who = tk.Frame(box, bg=BG); self.who.pack(fill="x"); self.who.columnconfigure(0, weight=1)
         self.thin = self.label(box, "", fg=WARN, wraplength=int(580*k)); self.thin.pack(fill="x")
@@ -96,14 +82,6 @@ class Setup(tk.Tk):
         return tk.Checkbutton(parent, text=text, variable=var, command=cmd, font=self.f if text else self.fs, bg=BG, fg=TEXT, selectcolor=FIELD, activebackground=BG, activeforeground=TEXT, bd=0, highlightthickness=0, cursor="hand2")
 
     # ---------------------------------------------------------------- 1. chats
-    def back(self, job, then):
-        """Run something slow without freezing the window."""
-        def go():
-            try: r = job()
-            except Exception as e: r = e
-            self.q.put(("call", lambda: then(r)))
-        threading.Thread(target=go, daemon=True).start()
-
     def add_files(self):
         self.add(filedialog.askopenfilenames(parent=self, title="Chat exports", filetypes=[("Chat exports", "*.json"), ("All files", "*.*")]))
 
@@ -232,7 +210,7 @@ class Setup(tk.Tk):
         if self.reviewed: self.see.pack(side="right", padx=6)
         else: self.see.pack_forget()
         self.detail.configure(text=missing or self.result)
-        if trained and self.chat: self.talk.pack(side="right", padx=6)
+        if trained and self.switch: self.talk.pack(side="right", padx=6)
         else: self.talk.pack_forget()
 
     # ---------------------------------------------------------------- training
@@ -328,7 +306,11 @@ class Setup(tk.Tk):
         if os.path.exists(LOG): os.startfile(LOG)
         else: messagebox.showinfo("Log", "Nothing has run yet.", parent=self)
 
-    def open_chat(self): self.keep(); self.destroy(); self.chat()
+    def open_chat(self): self.keep(); self.open_window("chat")
+
+    def home(self):
+        if self.proc or self.adding: messagebox.showinfo("Still working", "Wait until this is done, or press Stop first.", parent=self); return
+        self.keep(); self.open_window("home")
 
     def close(self):
         if self.proc and not messagebox.askyesno("Stop training?", "Closing this window stops the training. You can continue later from the last save.", parent=self): return
