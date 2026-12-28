@@ -155,7 +155,7 @@ class Chat:
             if self.who and m.group(1) != self.who:
                 break
             nxt = self.best(nxt)
-            if nxt in self.lines[-4:]:
+            if any(difflib.SequenceMatcher(None, nxt.lower(), l.lower()).ratio() > 0.85 for l in self.lines[-4:]):      # the same thing again, or with one more digit
                 break
             self.add(nxt)
 
