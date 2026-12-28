@@ -1,0 +1,1237 @@
+{
+ "name": "bowling council",
+ "type": "private_group",
+ "id": 1,
+ "messages": [
+  {
+   "id": 1,
+   "type": "message",
+   "date": "2026-01-01T17:54:00",
+   "date_unixtime": "1767290040",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "yo is anyone free tonight"
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2026-01-01T17:54:40",
+   "date_unixtime": "1767290080",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "depends"
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2026-01-01T17:55:20",
+   "date_unixtime": "1767290120",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "on what tho"
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2026-01-01T17:56:00",
+   "date_unixtime": "1767290160",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "im working til 9 😭"
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2026-01-01T17:56:40",
+   "date_unixtime": "1767290200",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bowling"
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2026-01-01T17:57:20",
+   "date_unixtime": "1767290240",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "oh absolutely"
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2026-01-01T17:58:00",
+   "date_unixtime": "1767290280",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "yall always do stuff when im at work"
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2026-01-01T17:58:40",
+   "date_unixtime": "1767290320",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "skill issue"
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2026-01-01T17:59:20",
+   "date_unixtime": "1767290360",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "animation",
+   "file_name": "cat-crying-sad-gif-1234.mp4",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2026-01-01T18:00:00",
+   "date_unixtime": "1767290400",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "we can go at 9:30, they close at midnight"
+  },
+  {
+   "id": 11,
+   "type": "message",
+   "date": "2026-01-01T18:00:40",
+   "date_unixtime": "1767290440",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "ok i take it back i love you guys"
+  },
+  {
+   "id": 12,
+   "type": "message",
+   "date": "2026-01-01T18:01:20",
+   "date_unixtime": "1767290480",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "",
+   "photo": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 13,
+   "type": "message",
+   "date": "2026-01-01T18:02:00",
+   "date_unixtime": "1767290520",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "why is there a raccoon in your garage"
+  },
+  {
+   "id": 14,
+   "type": "message",
+   "date": "2026-01-01T18:02:40",
+   "date_unixtime": "1767290560",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "his name is kevin"
+  },
+  {
+   "id": 15,
+   "type": "message",
+   "date": "2026-01-01T18:03:20",
+   "date_unixtime": "1767290600",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "let him cook"
+  },
+  {
+   "id": 16,
+   "type": "message",
+   "date": "2026-01-01T18:04:00",
+   "date_unixtime": "1767290640",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "can i come"
+  },
+  {
+   "id": 17,
+   "type": "message",
+   "date": "2026-01-01T18:04:40",
+   "date_unixtime": "1767290680",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "yes obviously"
+  },
+  {
+   "id": 18,
+   "type": "message",
+   "date": "2026-01-01T18:05:20",
+   "date_unixtime": "1767290720",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "nice"
+  },
+  {
+   "id": 19,
+   "type": "message",
+   "date": "2026-01-02T19:06:00",
+   "date_unixtime": "1767380760",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "my bowling score was a crime"
+  },
+  {
+   "id": 20,
+   "type": "message",
+   "date": "2026-01-02T19:06:40",
+   "date_unixtime": "1767380800",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "61 is a brave number"
+  },
+  {
+   "id": 21,
+   "type": "message",
+   "date": "2026-01-02T19:07:20",
+   "date_unixtime": "1767380840",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "the lane was tilted"
+  },
+  {
+   "id": 22,
+   "type": "message",
+   "date": "2026-01-02T19:08:00",
+   "date_unixtime": "1767380880",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "the lane was fine"
+  },
+  {
+   "id": 23,
+   "type": "message",
+   "date": "2026-01-02T19:08:40",
+   "date_unixtime": "1767380920",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "jordan you got a 64"
+  },
+  {
+   "id": 24,
+   "type": "message",
+   "date": "2026-01-02T19:09:20",
+   "date_unixtime": "1767380960",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "which is more than 61"
+  },
+  {
+   "id": 25,
+   "type": "message",
+   "date": "2026-01-02T19:10:00",
+   "date_unixtime": "1767381000",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": [
+    "this helps ",
+    {
+     "type": "link",
+     "text": "https://example.com/bowling-tips"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "type": "message",
+   "date": "2026-01-02T19:10:40",
+   "date_unixtime": "1767381040",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "blocked"
+  },
+  {
+   "id": 27,
+   "type": "message",
+   "date": "2026-01-02T19:11:20",
+   "date_unixtime": "1767381080",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 28,
+   "type": "message",
+   "date": "2026-01-02T19:12:00",
+   "date_unixtime": "1767381120",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "call them to book next time its 555-010-4477"
+  },
+  {
+   "id": 29,
+   "type": "message",
+   "date": "2026-01-02T19:12:40",
+   "date_unixtime": "1767381160",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "or email desk@example.com"
+  },
+  {
+   "id": 30,
+   "type": "message",
+   "date": "2026-01-02T19:13:20",
+   "date_unixtime": "1767381200",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "who emails a bowling alley"
+  },
+  {
+   "id": 31,
+   "type": "message",
+   "date": "2026-01-02T19:14:00",
+   "date_unixtime": "1767381240",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "people with manners"
+  },
+  {
+   "id": 32,
+   "type": "message",
+   "date": "2026-01-03T20:14:40",
+   "date_unixtime": "1767471280",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "does anyone have a truck"
+  },
+  {
+   "id": 33,
+   "type": "message",
+   "date": "2026-01-03T20:15:20",
+   "date_unixtime": "1767471320",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "why"
+  },
+  {
+   "id": 34,
+   "type": "message",
+   "date": "2026-01-03T20:16:00",
+   "date_unixtime": "1767471360",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "free couch"
+  },
+  {
+   "id": 35,
+   "type": "message",
+   "date": "2026-01-03T20:16:40",
+   "date_unixtime": "1767471400",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "every free couch has a ghost in it"
+  },
+  {
+   "id": 36,
+   "type": "message",
+   "date": "2026-01-03T20:17:20",
+   "date_unixtime": "1767471440",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "then i get a couch and a roommate"
+  },
+  {
+   "id": 37,
+   "type": "message",
+   "date": "2026-01-03T20:18:00",
+   "date_unixtime": "1767471480",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "does the ghost pay rent"
+  },
+  {
+   "id": 38,
+   "type": "message",
+   "date": "2026-01-03T20:18:40",
+   "date_unixtime": "1767471520",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "he pays in vibes"
+  },
+  {
+   "id": 39,
+   "type": "message",
+   "date": "2026-01-03T20:19:20",
+   "date_unixtime": "1767471560",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i can borrow my dads truck saturday"
+  },
+  {
+   "id": 40,
+   "type": "message",
+   "date": "2026-01-03T20:20:00",
+   "date_unixtime": "1767471600",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "youre a hero"
+  },
+  {
+   "id": 41,
+   "type": "message",
+   "date": "2026-01-03T20:20:40",
+   "date_unixtime": "1767471640",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i know"
+  },
+  {
+   "id": 42,
+   "type": "message",
+   "date": "2026-01-03T20:21:20",
+   "date_unixtime": "1767471680",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bring kevin"
+  },
+  {
+   "id": 43,
+   "type": "message",
+   "date": "2026-01-03T20:22:00",
+   "date_unixtime": "1767471720",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "kevin is not allowed in the truck"
+  },
+  {
+   "id": 44,
+   "type": "message",
+   "date": "2026-01-03T20:22:40",
+   "date_unixtime": "1767471760",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "he has rights",
+   "reply_to_message_id": 38
+  },
+  {
+   "id": 45,
+   "type": "message",
+   "date": "2026-01-03T20:23:20",
+   "date_unixtime": "1767471800",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "yo is anyone free tonight"
+  },
+  {
+   "id": 46,
+   "type": "message",
+   "date": "2026-01-03T20:24:00",
+   "date_unixtime": "1767471840",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "depends"
+  },
+  {
+   "id": 47,
+   "type": "message",
+   "date": "2026-01-03T20:24:40",
+   "date_unixtime": "1767471880",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "on what tho"
+  },
+  {
+   "id": 48,
+   "type": "message",
+   "date": "2026-01-03T20:25:20",
+   "date_unixtime": "1767471920",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "im working til 9 😭"
+  },
+  {
+   "id": 49,
+   "type": "message",
+   "date": "2026-01-03T20:26:00",
+   "date_unixtime": "1767471960",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bowling"
+  },
+  {
+   "id": 50,
+   "type": "message",
+   "date": "2026-01-03T20:26:40",
+   "date_unixtime": "1767472000",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "oh absolutely"
+  },
+  {
+   "id": 51,
+   "type": "message",
+   "date": "2026-01-03T20:27:20",
+   "date_unixtime": "1767472040",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "yall always do stuff when im at work"
+  },
+  {
+   "id": 52,
+   "type": "message",
+   "date": "2026-01-03T20:28:00",
+   "date_unixtime": "1767472080",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "skill issue"
+  },
+  {
+   "id": 53,
+   "type": "message",
+   "date": "2026-01-03T20:28:40",
+   "date_unixtime": "1767472120",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "animation",
+   "file_name": "cat-crying-sad-gif-1234.mp4",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 54,
+   "type": "message",
+   "date": "2026-01-03T20:29:20",
+   "date_unixtime": "1767472160",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "we can go at 9:30, they close at midnight"
+  },
+  {
+   "id": 55,
+   "type": "message",
+   "date": "2026-01-03T20:30:00",
+   "date_unixtime": "1767472200",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "ok i take it back i love you guys"
+  },
+  {
+   "id": 56,
+   "type": "message",
+   "date": "2026-01-03T20:30:40",
+   "date_unixtime": "1767472240",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "",
+   "photo": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 57,
+   "type": "message",
+   "date": "2026-01-03T20:31:20",
+   "date_unixtime": "1767472280",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "why is there a raccoon in your garage"
+  },
+  {
+   "id": 58,
+   "type": "message",
+   "date": "2026-01-03T20:32:00",
+   "date_unixtime": "1767472320",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "his name is kevin"
+  },
+  {
+   "id": 59,
+   "type": "message",
+   "date": "2026-01-03T20:32:40",
+   "date_unixtime": "1767472360",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "let him cook"
+  },
+  {
+   "id": 60,
+   "type": "message",
+   "date": "2026-01-03T20:33:20",
+   "date_unixtime": "1767472400",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "can i come"
+  },
+  {
+   "id": 61,
+   "type": "message",
+   "date": "2026-01-03T20:34:00",
+   "date_unixtime": "1767472440",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "yes obviously"
+  },
+  {
+   "id": 62,
+   "type": "message",
+   "date": "2026-01-03T20:34:40",
+   "date_unixtime": "1767472480",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "nice"
+  },
+  {
+   "id": 63,
+   "type": "message",
+   "date": "2026-01-04T21:35:20",
+   "date_unixtime": "1767562520",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "my bowling score was a crime"
+  },
+  {
+   "id": 64,
+   "type": "message",
+   "date": "2026-01-04T21:36:00",
+   "date_unixtime": "1767562560",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "61 is a brave number"
+  },
+  {
+   "id": 65,
+   "type": "message",
+   "date": "2026-01-04T21:36:40",
+   "date_unixtime": "1767562600",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "the lane was tilted"
+  },
+  {
+   "id": 66,
+   "type": "message",
+   "date": "2026-01-04T21:37:20",
+   "date_unixtime": "1767562640",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "the lane was fine"
+  },
+  {
+   "id": 67,
+   "type": "message",
+   "date": "2026-01-04T21:38:00",
+   "date_unixtime": "1767562680",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "jordan you got a 64"
+  },
+  {
+   "id": 68,
+   "type": "message",
+   "date": "2026-01-04T21:38:40",
+   "date_unixtime": "1767562720",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "which is more than 61"
+  },
+  {
+   "id": 69,
+   "type": "message",
+   "date": "2026-01-04T21:39:20",
+   "date_unixtime": "1767562760",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": [
+    "this helps ",
+    {
+     "type": "link",
+     "text": "https://example.com/bowling-tips"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "type": "message",
+   "date": "2026-01-04T21:40:00",
+   "date_unixtime": "1767562800",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "blocked"
+  },
+  {
+   "id": 71,
+   "type": "message",
+   "date": "2026-01-04T21:40:40",
+   "date_unixtime": "1767562840",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 72,
+   "type": "message",
+   "date": "2026-01-04T21:41:20",
+   "date_unixtime": "1767562880",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "call them to book next time its 555-010-4477"
+  },
+  {
+   "id": 73,
+   "type": "message",
+   "date": "2026-01-04T21:42:00",
+   "date_unixtime": "1767562920",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "or email desk@example.com"
+  },
+  {
+   "id": 74,
+   "type": "message",
+   "date": "2026-01-04T21:42:40",
+   "date_unixtime": "1767562960",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "who emails a bowling alley"
+  },
+  {
+   "id": 75,
+   "type": "message",
+   "date": "2026-01-04T21:43:20",
+   "date_unixtime": "1767563000",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "people with manners"
+  },
+  {
+   "id": 76,
+   "type": "message",
+   "date": "2026-01-05T22:44:00",
+   "date_unixtime": "1767653040",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "does anyone have a truck"
+  },
+  {
+   "id": 77,
+   "type": "message",
+   "date": "2026-01-05T22:44:40",
+   "date_unixtime": "1767653080",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "why"
+  },
+  {
+   "id": 78,
+   "type": "message",
+   "date": "2026-01-05T22:45:20",
+   "date_unixtime": "1767653120",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "free couch"
+  },
+  {
+   "id": 79,
+   "type": "message",
+   "date": "2026-01-05T22:46:00",
+   "date_unixtime": "1767653160",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "every free couch has a ghost in it"
+  },
+  {
+   "id": 80,
+   "type": "message",
+   "date": "2026-01-05T22:46:40",
+   "date_unixtime": "1767653200",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "then i get a couch and a roommate"
+  },
+  {
+   "id": 81,
+   "type": "message",
+   "date": "2026-01-05T22:47:20",
+   "date_unixtime": "1767653240",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "does the ghost pay rent"
+  },
+  {
+   "id": 82,
+   "type": "message",
+   "date": "2026-01-05T22:48:00",
+   "date_unixtime": "1767653280",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "he pays in vibes"
+  },
+  {
+   "id": 83,
+   "type": "message",
+   "date": "2026-01-05T22:48:40",
+   "date_unixtime": "1767653320",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i can borrow my dads truck saturday"
+  },
+  {
+   "id": 84,
+   "type": "message",
+   "date": "2026-01-05T22:49:20",
+   "date_unixtime": "1767653360",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "youre a hero"
+  },
+  {
+   "id": 85,
+   "type": "message",
+   "date": "2026-01-05T22:50:00",
+   "date_unixtime": "1767653400",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i know"
+  },
+  {
+   "id": 86,
+   "type": "message",
+   "date": "2026-01-05T22:50:40",
+   "date_unixtime": "1767653440",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bring kevin"
+  },
+  {
+   "id": 87,
+   "type": "message",
+   "date": "2026-01-05T22:51:20",
+   "date_unixtime": "1767653480",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "kevin is not allowed in the truck"
+  },
+  {
+   "id": 88,
+   "type": "message",
+   "date": "2026-01-05T22:52:00",
+   "date_unixtime": "1767653520",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "he has rights",
+   "reply_to_message_id": 82
+  },
+  {
+   "id": 89,
+   "type": "message",
+   "date": "2026-01-05T22:52:40",
+   "date_unixtime": "1767653560",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "yo is anyone free tonight"
+  },
+  {
+   "id": 90,
+   "type": "message",
+   "date": "2026-01-05T22:53:20",
+   "date_unixtime": "1767653600",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "depends"
+  },
+  {
+   "id": 91,
+   "type": "message",
+   "date": "2026-01-05T22:54:00",
+   "date_unixtime": "1767653640",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "on what tho"
+  },
+  {
+   "id": 92,
+   "type": "message",
+   "date": "2026-01-05T22:54:40",
+   "date_unixtime": "1767653680",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "im working til 9 😭"
+  },
+  {
+   "id": 93,
+   "type": "message",
+   "date": "2026-01-05T22:55:20",
+   "date_unixtime": "1767653720",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bowling"
+  },
+  {
+   "id": 94,
+   "type": "message",
+   "date": "2026-01-05T22:56:00",
+   "date_unixtime": "1767653760",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "oh absolutely"
+  },
+  {
+   "id": 95,
+   "type": "message",
+   "date": "2026-01-05T22:56:40",
+   "date_unixtime": "1767653800",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "yall always do stuff when im at work"
+  },
+  {
+   "id": 96,
+   "type": "message",
+   "date": "2026-01-05T22:57:20",
+   "date_unixtime": "1767653840",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "skill issue"
+  },
+  {
+   "id": 97,
+   "type": "message",
+   "date": "2026-01-05T22:58:00",
+   "date_unixtime": "1767653880",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "animation",
+   "file_name": "cat-crying-sad-gif-1234.mp4",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 98,
+   "type": "message",
+   "date": "2026-01-05T22:58:40",
+   "date_unixtime": "1767653920",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "we can go at 9:30, they close at midnight"
+  },
+  {
+   "id": 99,
+   "type": "message",
+   "date": "2026-01-05T22:59:20",
+   "date_unixtime": "1767653960",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "ok i take it back i love you guys"
+  },
+  {
+   "id": 100,
+   "type": "message",
+   "date": "2026-01-05T23:00:00",
+   "date_unixtime": "1767654000",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "",
+   "photo": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 101,
+   "type": "message",
+   "date": "2026-01-05T23:00:40",
+   "date_unixtime": "1767654040",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "why is there a raccoon in your garage"
+  },
+  {
+   "id": 102,
+   "type": "message",
+   "date": "2026-01-05T23:01:20",
+   "date_unixtime": "1767654080",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "his name is kevin"
+  },
+  {
+   "id": 103,
+   "type": "message",
+   "date": "2026-01-05T23:02:00",
+   "date_unixtime": "1767654120",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "let him cook"
+  },
+  {
+   "id": 104,
+   "type": "message",
+   "date": "2026-01-05T23:02:40",
+   "date_unixtime": "1767654160",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "can i come"
+  },
+  {
+   "id": 105,
+   "type": "message",
+   "date": "2026-01-05T23:03:20",
+   "date_unixtime": "1767654200",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "yes obviously"
+  },
+  {
+   "id": 106,
+   "type": "message",
+   "date": "2026-01-05T23:04:00",
+   "date_unixtime": "1767654240",
+   "from": "Riley",
+   "from_id": "user1004",
+   "text": "nice"
+  },
+  {
+   "id": 107,
+   "type": "message",
+   "date": "2026-01-07T00:04:40",
+   "date_unixtime": "1767744280",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "my bowling score was a crime"
+  },
+  {
+   "id": 108,
+   "type": "message",
+   "date": "2026-01-07T00:05:20",
+   "date_unixtime": "1767744320",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "61 is a brave number"
+  },
+  {
+   "id": 109,
+   "type": "message",
+   "date": "2026-01-07T00:06:00",
+   "date_unixtime": "1767744360",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "the lane was tilted"
+  },
+  {
+   "id": 110,
+   "type": "message",
+   "date": "2026-01-07T00:06:40",
+   "date_unixtime": "1767744400",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "the lane was fine"
+  },
+  {
+   "id": 111,
+   "type": "message",
+   "date": "2026-01-07T00:07:20",
+   "date_unixtime": "1767744440",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "jordan you got a 64"
+  },
+  {
+   "id": 112,
+   "type": "message",
+   "date": "2026-01-07T00:08:00",
+   "date_unixtime": "1767744480",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "which is more than 61"
+  },
+  {
+   "id": 113,
+   "type": "message",
+   "date": "2026-01-07T00:08:40",
+   "date_unixtime": "1767744520",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": [
+    "this helps ",
+    {
+     "type": "link",
+     "text": "https://example.com/bowling-tips"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "type": "message",
+   "date": "2026-01-07T00:09:20",
+   "date_unixtime": "1767744560",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "blocked"
+  },
+  {
+   "id": 115,
+   "type": "message",
+   "date": "2026-01-07T00:10:00",
+   "date_unixtime": "1767744600",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "file": "(File not included. Change data exporting settings to download.)"
+  },
+  {
+   "id": 116,
+   "type": "message",
+   "date": "2026-01-07T00:10:40",
+   "date_unixtime": "1767744640",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "call them to book next time its 555-010-4477"
+  },
+  {
+   "id": 117,
+   "type": "message",
+   "date": "2026-01-07T00:11:20",
+   "date_unixtime": "1767744680",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "or email desk@example.com"
+  },
+  {
+   "id": 118,
+   "type": "message",
+   "date": "2026-01-07T00:12:00",
+   "date_unixtime": "1767744720",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "who emails a bowling alley"
+  },
+  {
+   "id": 119,
+   "type": "message",
+   "date": "2026-01-07T00:12:40",
+   "date_unixtime": "1767744760",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "people with manners"
+  },
+  {
+   "id": 120,
+   "type": "message",
+   "date": "2026-01-08T01:13:20",
+   "date_unixtime": "1767834800",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "does anyone have a truck"
+  },
+  {
+   "id": 121,
+   "type": "message",
+   "date": "2026-01-08T01:14:00",
+   "date_unixtime": "1767834840",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "why"
+  },
+  {
+   "id": 122,
+   "type": "message",
+   "date": "2026-01-08T01:14:40",
+   "date_unixtime": "1767834880",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "free couch"
+  },
+  {
+   "id": 123,
+   "type": "message",
+   "date": "2026-01-08T01:15:20",
+   "date_unixtime": "1767834920",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "every free couch has a ghost in it"
+  },
+  {
+   "id": 124,
+   "type": "message",
+   "date": "2026-01-08T01:16:00",
+   "date_unixtime": "1767834960",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "then i get a couch and a roommate"
+  },
+  {
+   "id": 125,
+   "type": "message",
+   "date": "2026-01-08T01:16:40",
+   "date_unixtime": "1767835000",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "does the ghost pay rent"
+  },
+  {
+   "id": 126,
+   "type": "message",
+   "date": "2026-01-08T01:17:20",
+   "date_unixtime": "1767835040",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "he pays in vibes"
+  },
+  {
+   "id": 127,
+   "type": "message",
+   "date": "2026-01-08T01:18:00",
+   "date_unixtime": "1767835080",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i can borrow my dads truck saturday"
+  },
+  {
+   "id": 128,
+   "type": "message",
+   "date": "2026-01-08T01:18:40",
+   "date_unixtime": "1767835120",
+   "from": "Jordan",
+   "from_id": "user1003",
+   "text": "youre a hero"
+  },
+  {
+   "id": 129,
+   "type": "message",
+   "date": "2026-01-08T01:19:20",
+   "date_unixtime": "1767835160",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "i know"
+  },
+  {
+   "id": 130,
+   "type": "message",
+   "date": "2026-01-08T01:20:00",
+   "date_unixtime": "1767835200",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "bring kevin"
+  },
+  {
+   "id": 131,
+   "type": "message",
+   "date": "2026-01-08T01:20:40",
+   "date_unixtime": "1767835240",
+   "from": "Sam ☀️",
+   "from_id": "user1002",
+   "text": "kevin is not allowed in the truck"
+  },
+  {
+   "id": 132,
+   "type": "message",
+   "date": "2026-01-08T01:21:20",
+   "date_unixtime": "1767835280",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "he has rights",
+   "reply_to_message_id": 126
+  }
+ ]
+}

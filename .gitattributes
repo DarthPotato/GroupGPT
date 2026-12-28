@@ -1,0 +1,5 @@
+# Windows start files need Windows line endings, also in the ZIP download
+*.bat -text
+*.ps1 -text
+*.png binary
+*.ico binary

@@ -1,0 +1,28 @@
+# Everything here is private unless it is listed below. Chats, training data and trained models must never be uploaded:
+# a model can repeat real messages. New code files need a line here.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/GroupGPT.pyw
+!/Start GroupGPT.bat
+!/install_python.ps1
+!/pictures/
+!/chat.ico
+!/chat.py
+!/chat_window.py
+!/config.py
+!/export.py
+!/people.py
+!/prepare.py
+!/run.py
+!/setup_window.py
+!/train.py
+!/sample/
+!/tests/
+__pycache__/
+*.jsonl
+*.gguf
+*.safetensors
+*.pt
