@@ -197,7 +197,10 @@ def train():
     from config import MODEL
     out = os.path.join(EXPORT, f"{MODEL}-Q4_K_M.gguf")
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(done):
-        step("Building the finished model file"); sh(PY, "export.py", "--base", FULL, "--lora", os.path.join(RUN, "best"), "--work", EXPORT, "--name", MODEL)
+        step("Building the finished model file")
+        for f in ("full.gguf", f"{MODEL}-Q4_K_M.gguf.part"):      # leftovers of a build that was cut off
+            if there(EXPORT, f): os.remove(os.path.join(EXPORT, f))
+        sh(PY, "export.py", "--base", FULL, "--lora", os.path.join(RUN, "best"), "--work", EXPORT, "--name", MODEL)
     step("Adding it to Ollama")
     start_ollama()
     os.environ["OLLAMA_HOST"] = "127.0.0.1:11434"        # always this PC, even if Ollama is set up to use another one

@@ -17,7 +17,7 @@ You can add several chats, from both apps."""
 # what run.py prints -> what people read, and how far along that is
 # what went wrong, in words that say what to do
 TROUBLE = [(r"out of memory|CUDA error", "The graphics card ran out of memory. Close games, browsers and other programs, then press the button again."),
-           (r"No space left|not enough space|Errno 28", "The disk is full. Free some space, then press the button again."),
+           (r"No space left|not enough space|Errno 28|requested and \d+ written", "The disk is full. Free some space, then press the button again."),
            (r"Connection|getaddrinfo|timed out|Max retries|HTTPError|URLError|SSLError|LocalEntryNotFound", "The download failed. Check your internet, then press the button again. It continues where it stopped."),
            (r"could not connect to ollama|ollama.*(refused|not running)", "Ollama didn't answer. Open the Ollama app, then press the button again.")]
 STAGES = [("Checking this PC", "Checking this PC", 0), ("Building the training set", "Reading your chats", 1), ("Installing the training software", "Installing the training software", 2),
